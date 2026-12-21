@@ -47,22 +47,17 @@ RUN apk add \
 
 WORKDIR /tmp/guix.sigs/
 
-RUN git init "$PWD" \
-    && git remote add -f origin -t \* https://github.com/bitcoin-core/guix.sigs \
+RUN git clone --depth 1 --recursive https://github.com/bitcoin-core/guix.sigs . \
     && git checkout "$QUIX_SIGS_VERSION" \
     && gpg --import ./builder-keys/* \
-    && echo 'Sleep to release lock.' \
-    && sleep 1 \
     && rm -rf "$PWD"
 
 WORKDIR /build/bitcoin/
 
-RUN git init "$PWD" \
-    && git remote add -f origin -t \* https://github.com/bitcoin/bitcoin.git \
-    && git checkout "v${BITCOIN_VERSION}" \
-    && git verify-tag "v${BITCOIN_VERSION}"
-
-RUN export CFLAGS="-O2 -g1" CPPFLAGS="-O2 -g1" CXXFLAGS="-O2 -g1" \
+RUN git clone --depth 1 --recursive https://github.com/bitcoin/bitcoin.git . \
+    && git checkout "tags/v${BITCOIN_VERSION}" \
+    && git verify-tag "v${BITCOIN_VERSION}" \
+    && export CFLAGS="-O2 -g1" CPPFLAGS="-O2 -g1" CXXFLAGS="-O2 -g1" \
     && cmake \
         -B output \
         -DBUILD_CLI="ON" \
