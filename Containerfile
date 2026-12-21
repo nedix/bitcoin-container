@@ -54,8 +54,7 @@ RUN git clone --depth 1 --recursive https://github.com/bitcoin-core/guix.sigs . 
 
 WORKDIR /build/bitcoin/
 
-RUN git clone --depth 1 --recursive https://github.com/bitcoin/bitcoin.git . \
-    && git checkout "tags/v${BITCOIN_VERSION}" \
+RUN git clone --depth 1 --branch "v${BITCOIN_VERSION}" --recursive https://github.com/bitcoin/bitcoin.git . \
     && git verify-tag "v${BITCOIN_VERSION}" \
     && export CFLAGS="-O2 -g1" CPPFLAGS="-O2 -g1" CXXFLAGS="-O2 -g1" \
     && cmake \
