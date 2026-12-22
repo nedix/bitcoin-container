@@ -72,7 +72,7 @@ RUN git clone --depth 1 --branch "v${BITCOIN_VERSION}" --recursive https://githu
         -DWITH_CCACHE="OFF" \
     && cmake \
         --build output \
-        -j $(( $(nproc) + 1 )) \
+        -j $(nproc) \
     && strip -v /build/bitcoin/output/bin/bitcoin* \
     && sha256sum /build/bitcoin/output/bin/bitcoin*
 
